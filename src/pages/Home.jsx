@@ -1,4 +1,5 @@
 import Icon from '../Icon.jsx';
+import { PROJECTS } from '../content/projects.js';
 
 const PATTERNS = [
   { t: 'Smart lead triage', d: 'Sort and score every inquiry so you only spend time on the ones worth your time.' },
@@ -15,76 +16,115 @@ const PATTERNS = [
   { t: 'Audit trails &amp; compliance', d: 'Quietly capture who did what, when, in a way auditors and regulators recognize.' },
 ];
 
+const [hcm, myth, flood] = PROJECTS;
+const pad = (i) => String(i + 1).padStart(2, '0');
+const scrollToWork = () => {
+  const el = document.getElementById('work');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
 export default function Home({ go }) {
   return (
     <main>
       {/* HERO */}
-      <section className="hero">
+      <section className="ed-hero">
         <div className="wrap">
-          <div className="hero-grid">
-            <div>
-              <div className="eyebrow" style={{ marginBottom: 28 }}>
-                <span className="ornament" style={{ marginLeft: 0 }}></span>
-                Independent practice · est. 2025
-              </div>
-              <h1 className="hero-headline">
-                Hi, I'm Adam.<br />
-                I build the <em>practical software</em> small businesses actually need.
-              </h1>
-              <p className="hero-sub">
-                For the last ten years I've built software inside companies of every size — from a 200-person firm up to a global company of 300,000+. SleeperOps is where I bring that experience home: practical systems, sized to your business, built around the work you actually do.
+          <div className="ed-hero-grid ed-grid">
+            <div className="mono ed-hero-kicker">Adam Cantwell — SleeperOps — Minneapolis</div>
+            <h1 className="ed-hero-h1">
+              Applied AI for enterprise HR, from someone who has run Oracle Cloud HCM from the inside.
+            </h1>
+            <div className="ed-hero-copy">
+              <p className="ed-hero-lead">
+                I'm a Director leading enterprise AI work for Oracle Cloud HCM at a 300,000-person company, after ten years configuring and running compensation and Core HR at scale. SleeperOps is where I take that work on directly: AI strategy, governance and validation for HR teams, and HCM implementation and compensation configuration from someone who has lived the edge cases.
               </p>
-              <div className="hero-meta">
+              <p className="ed-hero-second">
+                I also build small, running systems for small businesses — a lead system for a real estate team, a résumé screener for an insurance agency. That's where the proof that I ship lives.
+              </p>
+              <div className="ed-hero-actions">
                 <button className="btn btn-primary" onClick={() => go('contact')}>
                   Start a conversation
                   <Icon name="arrow-right" size={16} className="arrow" />
                 </button>
-                <button className="btn btn-ghost" onClick={() => go('services')}>
-                  See what I build
-                </button>
+                <button className="ed-textlink" onClick={scrollToWork}>See the work ↓</button>
               </div>
             </div>
-
-            <div className="hero-portrait-wrap">
-              <div className="hero-portrait">
-                <img
-                  src="/family-photo.jpg"
-                  alt="Adam Cantwell"
-                  className="hero-photo"
-                />
-              </div>
-              <div className="hero-portrait-caption">
-                <span className="name">Adam Cantwell</span>
-                <span>Minneapolis, MN</span>
-              </div>
-            </div>
+            <figure className="ed-hero-photo">
+              <img src="/family-photo.jpg" alt="Adam Cantwell" />
+              <figcaption className="mono">Adam Cantwell, Minneapolis</figcaption>
+            </figure>
+          </div>
+          <div className="ed-credrow mono">
+            Oracle Cloud HCM · 10+ years · Compensation &amp; Core HR · Applied AI &amp; governance
           </div>
         </div>
       </section>
 
-      {/* CREDENTIALS STRIP */}
-      <section className="cred-strip">
-        <div className="wrap cred-strip-inner">
-          <div className="cred-strip-label">A little about the work —</div>
-          <div className="cred-strip-items">
-            <div className="cred-item">
-              10+ Years
-              <span className="label-s">Building enterprise software</span>
+      {/* PROJECT SHOWCASES */}
+      <section id="work" className="ed-work">
+        <div className="wrap">
+          <div className="ed-work-head ed-grid">
+            <div className="mono ed-work-label">Selected work — 03</div>
+            <p className="ed-work-statement">Three systems I built on my own time, and the discipline each one demonstrates.</p>
+          </div>
+
+          {/* 01 — two-column */}
+          <article className="ed-proj ed-proj-1">
+            <div className="ed-grid">
+              <div className="ed-p1-left">
+                <div className="mono ed-meta"><span>{pad(0)}</span><span>{hcm.kind}</span></div>
+                <h3 className="ed-p1-name">{hcm.name}</h3>
+                <p className="ed-p1-deck">{hcm.deck}</p>
+              </div>
+              <div className="ed-p1-right">
+                <p className="ed-body">{hcm.body}</p>
+              </div>
             </div>
-            <div className="cred-item">
-              200 → 300,000+
-              <span className="label-s">Worked at every company size</span>
+            <ul className="ed-modules mono" aria-label="Named modules">
+              {hcm.namedModules.map((m) => <li key={m}>{m}</li>)}
+              <li>+ 11 more</li>
+            </ul>
+            <ol className="ed-sig-grid">
+              {hcm.signals.map((sg, i) => (
+                <li key={i}><span className="mono">{pad(i)}</span><span>{sg}</span></li>
+              ))}
+            </ol>
+          </article>
+
+          <hr className="rule ed-gap-a" />
+
+          {/* 02 — full width, offset body */}
+          <article className="ed-proj ed-proj-2">
+            <div className="mono ed-meta"><span>{pad(1)}</span><span>{myth.kind}</span></div>
+            <h3 className="ed-p2-name">{myth.name}</h3>
+            <p className="ed-p2-deck">{myth.deck}</p>
+            <div className="ed-grid">
+              <p className="ed-body ed-p2-body">{myth.body}</p>
             </div>
-            <div className="cred-item">
-              One Person
-              <span className="label-s">Strategy and the build, same hands</span>
-            </div>
-            <div className="cred-item">
-              Minneapolis, MN
-              <span className="label-s">Working with clients across the U.S.</span>
+            <ul className="ed-sig-row mono">
+              {myth.signals.map((sg, i) => <li key={i}>{sg}</li>)}
+            </ul>
+          </article>
+        </div>
+
+        <hr className="rule ed-gap-b" />
+
+        {/* 03 — inverted band */}
+        <article className="ed-band">
+          <div className="wrap">
+            <div className="mono ed-meta"><span>{pad(2)}</span><span>{flood.kind}</span></div>
+            <h3 className="ed-p3-name">{flood.name}</h3>
+            <p className="ed-p3-deck">{flood.deck}</p>
+            <div className="ed-grid ed-p3-cols">
+              <p className="ed-body ed-p3-body">{flood.body}</p>
+              <dl className="ed-defs">
+                {flood.signals.map((sg, i) => (
+                  <div key={i}><dt className="mono">{pad(i)}</dt><dd>{sg}</dd></div>
+                ))}
+              </dl>
             </div>
           </div>
-        </div>
+        </article>
       </section>
 
       {/* WHY THIS IS DIFFERENT */}
@@ -123,13 +163,6 @@ export default function Home({ go }) {
               <h3>If something's missing, I'll just build it</h3>
               <p>
                 Inside a large enterprise recently, I noticed a job that needed doing and nobody had it. I made the case, the company created the role, and I took it. That's the same instinct I bring to your business: see the gap, build the fix, no waiting around.
-              </p>
-            </article>
-            <article className="callout">
-              <span className="callout-num">04.</span>
-              <h3>I love learning. That saves you money.</h3>
-              <p>
-                In my off-hours I build things a lot more serious than "personal projects" makes them sound. One is a sports-analytics platform: position-specific machine-learning models that project player performance across a decade of seasons, with a calibration framework that backtests every projection against the market's consensus rankings — so I can prove whether a new feature actually closes the gap to the market, not just whether it flatters some number I invented. Another is a game-prediction app running models over 3,000+ historical games, with a weekly data pipeline, a live odds-API integration, an analytics dashboard, and a six-gate release check every change has to clear before it ships. That range is what makes the next client's build faster and cheaper. Curiosity is the cheap part of this job.
               </p>
             </article>
           </div>
