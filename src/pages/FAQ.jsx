@@ -8,11 +8,15 @@ const FAQS = [
   },
   {
     q: 'What kinds of businesses do you actually work with?',
-    a: "Mostly small and mid-sized businesses with work that's outgrown spreadsheets and email — real estate teams, insurance agencies, professional services firms, owner-operators of all kinds. I've worked inside companies of every size, from 200 people up to 300,000+, so I can adapt to whatever scale you're at. If you're not sure whether we're a fit, send a quick note and I'll be honest.",
+    a: "Two kinds. Most of my work is with HR and HRIS teams at mid-market and enterprise companies — applied AI, AI governance and validation, and Oracle Cloud HCM. I also take on small and mid-sized businesses with work that's outgrown spreadsheets and email — real estate teams, insurance agencies, professional services firms, owner-operators of all kinds. I've worked inside companies of every size, from 200 people up to 300,000+, so I can adapt to whatever scale you're at. If you're not sure whether we're a fit, send a quick note and I'll be honest.",
+  },
+  {
+    q: 'Do you work with enterprise HR teams directly?',
+    a: "Yes — that's most of the work now: applied AI in HR, AI governance and validation, and Oracle Cloud HCM implementation and compensation configuration. I've spent ten years configuring and running Oracle Cloud HCM at scale, so I can talk to your HRIS team in their language and to leadership in plain English.",
   },
   {
     q: 'Are you an agency, a freelancer, or something else?',
-    a: "Something else. I'm a senior product manager who's spent a decade inside large companies, and I run SleeperOps as an independent practice on the side. You're hiring one person who's done real work at real scale — not a four-person shop, not a junior contractor. Every conversation, proposal, and line of code comes from me directly.",
+    a: "Something else. I'm a Director leading enterprise AI work, after a decade inside large companies, and I run SleeperOps as an independent practice on the side. You're hiring one person who's done real work at real scale — not a four-person shop, not a junior contractor. Every conversation, proposal, and line of code comes from me directly.",
   },
   {
     q: 'How does pricing work?',
@@ -36,7 +40,7 @@ const FAQS = [
   },
   {
     q: 'Do you do NDAs, contracts, all that?',
-    a: "Yes. Standard mutual NDA available on request, and every project runs against a written statement of work with clear deliverables and a fixed price. Day-job is enterprise product management — paperwork doesn't scare me.",
+    a: "Yes. Standard mutual NDA available on request, and every project runs against a written statement of work with clear deliverables and a fixed price. My day job is leading enterprise AI work — paperwork doesn't scare me.",
   },
   {
     q: 'How long does it take to get something live?',
@@ -49,17 +53,24 @@ const FAQS = [
 ];
 
 function FAQItem({ q, a, num, open, onToggle }) {
+  const id = 'faq-' + num;
   return (
-    <div className="faq-item" data-open={open} onClick={onToggle}>
-      <div className="faq-num">{String(num).padStart(2, '0')}</div>
-      <div>
-        <div className="faq-q">{q}</div>
-        {open && <div className="faq-a">{a}</div>}
-      </div>
-      <button className="faq-toggle" aria-label={open ? 'Collapse' : 'Expand'}>
-        <Icon name={open ? 'minus' : 'plus'} size={14} stroke={1.8} />
-      </button>
-    </div>
+    <li className="ed-faq-item" data-open={open}>
+      <h3 className="ed-faq-h">
+        <button
+          type="button"
+          className="ed-faq-btn"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={onToggle}
+        >
+          <span className="mono ed-faq-num">{String(num).padStart(2, '0')}</span>
+          <span className="ed-faq-q">{q}</span>
+          <span className="ed-faq-sign" aria-hidden="true">{open ? '−' : '+'}</span>
+        </button>
+      </h3>
+      {open && <div className="ed-faq-a" id={id}><p>{a}</p></div>}
+    </li>
   );
 }
 
@@ -68,45 +79,44 @@ export default function FAQ({ go }) {
 
   return (
     <main>
-      <section className="page-intro">
+      <section className="ed-intro">
         <div className="wrap">
-          <div className="eyebrow">Common questions</div>
-          <h1>
-            Straight answers to the real questions.
-          </h1>
-          <p>
-            If yours isn't here, just ask it directly — that's a faster way to get a real answer.
-          </p>
+          <div className="ed-grid">
+            <span className="mono" style={{ gridColumn: '1 / -1' }}>FAQ</span>
+            <h1>Straight answers to the real questions.</h1>
+            <p>
+              If yours isn't here, just ask it directly — that's a faster way to get a real answer.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap-narrow">
-          {FAQS.map((f, i) => (
-            <FAQItem
-              key={i}
-              q={f.q}
-              a={f.a}
-              num={i + 1}
-              open={openIdx === i}
-              onToggle={() => setOpenIdx(openIdx === i ? -1 : i)}
-            />
-          ))}
+      <section className="ed-sec" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <ol className="ed-faq">
+            {FAQS.map((f, i) => (
+              <FAQItem
+                key={i}
+                q={f.q}
+                a={f.a}
+                num={i + 1}
+                open={openIdx === i}
+                onToggle={() => setOpenIdx(openIdx === i ? -1 : i)}
+              />
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap-narrow center">
-          <h2 className="display display-l" style={{ marginBottom: 24 }}>
-            Different question? <em className="italic" style={{ color: 'var(--clay)' }}>Just ask.</em>
-          </h2>
-          <p className="lead" style={{ maxWidth: 540, margin: '0 auto 32px' }}>
-            One email, one human reply.
-          </p>
-          <button className="btn btn-primary" onClick={() => go('contact')}>
-            Start a conversation
-            <Icon name="arrow-right" size={16} className="arrow" />
-          </button>
+      <section className="ed-sec-tight">
+        <div className="wrap">
+          <div className="ed-faq-close">
+            <h2>Different question? Just ask.</h2>
+            <p>One email, one human reply.</p>
+            <button className="ed-textlink" onClick={() => go('contact')}>
+              Start a conversation &rarr;
+            </button>
+          </div>
         </div>
       </section>
     </main>
