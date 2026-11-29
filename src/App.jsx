@@ -9,7 +9,7 @@ const VIEWS = ['home', 'services', 'about', 'faq', 'contact'];
 
 const NAV = [
   { key: 'home', label: 'Home' },
-  { key: 'services', label: 'What I Build' },
+  { key: 'services', label: 'Services' },
   { key: 'about', label: 'About Adam' },
   { key: 'faq', label: 'FAQ' },
 ];
@@ -65,10 +65,10 @@ function Footer({ go }) {
           <div>
             <img src="/HeroPagelogo.png" alt="SleeperOps" className="footer-logo" />
             <p className="footer-display" style={{ marginTop: 16 }}>
-              A small practice, with <em>big-company thinking behind it.</em>
+              Applied AI and Oracle Cloud HCM consulting, plus running systems for small businesses.
             </p>
             <p style={{ color: 'rgba(244,239,227,0.6)', fontSize: 14, marginTop: 8 }}>
-              Run by Adam Cantwell. Based in Minneapolis. Working with small businesses across the U.S.
+              Run by Adam Cantwell. Based in Minneapolis. Working with HR teams and small businesses across the U.S.
             </p>
           </div>
           <div>
@@ -85,11 +85,10 @@ function Footer({ go }) {
           <div>
             <h4>What I work on</h4>
             <ul className="footer-list">
-              <li>Lead capture &amp; follow-up</li>
-              <li>Hiring &amp; résumé screening</li>
-              <li>The repetitive thing eating your week</li>
-              <li>Enterprise HR consulting</li>
-              <li>Or just — whatever's piling up</li>
+              <li>Applied AI in enterprise HR</li>
+              <li>AI governance &amp; validation</li>
+              <li>Oracle Cloud HCM</li>
+              <li>Small-business automation</li>
             </ul>
           </div>
           <div>
@@ -117,11 +116,23 @@ export default function App() {
     return VIEWS.includes(h) ? h : 'home';
   });
 
-  const go = (v) => {
+  const [anchor, setAnchor] = useState(null);
+
+  // go('home', 'work') switches page, then scrolls to #work once it has rendered.
+  const go = (v, target = null) => {
     setView(v);
+    setAnchor(target);
     window.history.replaceState(null, '', '#' + v);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!target) window.scrollTo({ top: 0, behavior: 'instant' });
   };
+
+  useEffect(() => {
+    if (!anchor) return;
+    const el = document.getElementById(anchor);
+    if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+    else console.warn('[nav] anchor not found:', anchor);
+    setAnchor(null);
+  }, [view, anchor]);
 
   useEffect(() => {
     const onHash = () => {
